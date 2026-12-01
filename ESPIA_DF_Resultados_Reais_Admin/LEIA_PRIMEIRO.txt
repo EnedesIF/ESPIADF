@@ -1,0 +1,6 @@
+Copie os 3 arquivos para os MESMOS caminhos dentro da pasta src do repositório ESPIADF. Não envie uma pasta externa envolvendo src. Faça o commit e aguarde o deploy.
+O banco já está atualizado.
+Abra Administração: a primeira aba será RESULTADOS E CLASSIFICAÇÃO. A aba EQUIPES também mostra os resultados reais.
+Atualizar resultados consulta o banco novamente. Selecione o desafio para comparar em até 900 pontos. Todos os desafios somam até 3600.
+Notas pendentes NÃO foram aprovadas automaticamente.
+Testes: compilação, cálculo895/900, separação oficial/provisória e permissão restrita GDF.
