@@ -1,3 +1,4 @@
+import {adminResults} from './AdminResults';
 import {loginStaff,createStaffAccess} from '@/services/cloudPlay';
 import {relayDashboard} from '../challenge/RelayDashboard';
 import {cityMonitor} from './CityDashboard';
@@ -13,7 +14,7 @@ import type { CampaignDef, CampaignId, EvidenceKind, GameSession, Team, Telemetr
 /** Área ADMIN — conteúdo das campanhas, equipes e analytics para pesquisa. */
 export function renderAdmin(app: App) {
   const root = h('div', { class: 'screen dash' });
-  let tab = 'dashboard';
+  let tab = 'resultados';
   let campId: CampaignId = 'mobility';
   let overrides: Partial<Record<CampaignId, Partial<CampaignDef>>> = {};
   const exit = () => { location.hash = ''; app.showOpening(); };
@@ -40,8 +41,9 @@ export function renderAdmin(app: App) {
     clear(root);
     root.append(h('header', {}, h('div', {}, h('div', { class: 'eyebrow' }, 'ADMIN'), h('h1', {}, 'Gestão do ESPIA DF')), h('span', { class: 'spacer' }),
       h('button', { class: 'btn ghost sm', onclick: exit }, 'Sair')),
-      h('div', { class: 'tabs' }, [['dashboard','DASHBOARD DA CIDADE'], ['campanhas', 'CAMPANHAS E DIÁLOGOS'], ['pontuacao', 'PONTUAÇÃO'], ['ferramentas', 'FERRAMENTAS'], ['json', 'JSON AVANÇADO'], ['equipes', 'EQUIPES'], ['analytics', 'ANALYTICS']]
+      h('div', { class: 'tabs' }, [['resultados','RESULTADOS E CLASSIFICAÇÃO'], ['dashboard','AVALIAR ENTREGAS'], ['campanhas', 'CAMPANHAS E DIÁLOGOS'], ['configPontuacao', 'REGRAS DE PONTUAÇÃO'], ['ferramentas', 'FERRAMENTAS'], ['json', 'JSON AVANÇADO'], ['equipes', 'EQUIPES'], ['analytics', 'ANALYTICS']]
         .map(([id, l]) => h('button', { class: tab === id ? 'on' : '', onclick: () => { tab = id; draw(); } }, l))));
+    if(tab==='resultados'||tab==='equipes'){root.append(adminResults());return}
     if(tab==='dashboard'){root.append(relayDashboard('admin'));return}
     const box = h('div', { class: 'panel' }); root.append(box);
     const c = getCampaigns().find(x => x.id === campId)!;
@@ -81,7 +83,7 @@ export function renderAdmin(app: App) {
       });
     }
 
-    if (tab === 'pontuacao') {
+    if (tab === 'configPontuacao') {
       const sc = { ...DEFAULT_REP, ...(c.scoring ?? {}) };
       box.append(h('div', { class: 'row' }, campSel, h('span', { class: 'spacer' }), status, saveBtn),
         h('p', { class: 'muted' }, 'Pontos de reputação ao coletar cada tipo de evidência. Os bônus de cruzamento de fontes ficam no JSON avançado (crossRefs).'),

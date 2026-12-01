@@ -164,3 +164,5 @@ export async function submitCloudEvidence(team:Team,campaign:string,r:Submission
  }
  return data;
 }
+
+export async function loadAdminResults(){if(!sb)throw Error('Entre no painel GDF para consultar o banco.');const {data,error}=await sb.rpc('espia_admin_results');if(error)throw error;return data as any[];}
